@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacio Docente | Planificación y Saber</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #3d7a68;
+      --accent-soft: #e6f2ee;
+      --warm: #c97a3b;
+      --warm-soft: #fdf3eb;
+      --danger: #b83b3b;
+      --danger-soft: #fdeaea;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #d9e2ec;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(30, 58, 95, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #152a45 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 0.85rem; color: #cbd5e1; margin-top: 2px; }
+
+    .score-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { background: var(--bg); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .card-title { font-size: 1.15rem; color: var(--primary); font-weight: 700; }
+    .card-sub { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--bg); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+
+    input, select {
+      width: 100%;
+      padding: 0.52rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .alert-box {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .alert-ok { background: var(--accent-soft); color: #225444; border: 1px solid #b7dfd2; }
+    .alert-warn { background: var(--danger-soft); color: #8b2626; border: 1px solid #f5c2c2; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.72rem 0.8rem; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+
+    .pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .p-alta { background: var(--danger-soft); color: var(--danger); }
+    .p-media { background: var(--warm-soft); color: var(--warm); }
+    .p-baja { background: var(--accent-soft); color: var(--accent); }
+
+    .tag-ejemplo {
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .info-box { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; background: #fbfcfd; }
+    .info-box h4 { color: var(--primary); margin-bottom: 0.45rem; font-size: 0.98rem; }
+    .info-box ul { padding-left: 1.1rem; font-size: 0.86rem; color: #334155; }
+    .info-box li { margin-bottom: 0.35rem; }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .check-item input { width: auto; accent-color: var(--accent); }
+
+    .game-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .game-pill {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    .game-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .game-panel { display: none; }
+    .game-panel.active { display: block; }
+
+    .trivia-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      margin-bottom: 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+    .trivia-opt:hover { background: #f1f5f9; }
+    .trivia-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: #1b4332; font-weight: 600; }
+    .trivia-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: #7f1d1d; }
+
+    .sudoku-9x9 {
+      display: grid;
+      grid-template-columns: repeat(9, 36px);
+      background: var(--primary);
+      border: 2px solid var(--primary);
+      width: fit-content;
+      margin: 0.8rem 0;
+    }
+
+    .s9-cell {
+      width: 36px;
+      height: 36px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 0;
+      padding: 0;
+      background: #fff;
+      color: var(--primary);
+    }
+
+    .s9-cell.fixed { background: #e6eef7; color: #0f172a; }
+    .s9-cell:nth-child(3n) { border-right: 2px solid var(--primary); }
+    .s9-cell:nth-child(9n) { border-right: none; }
+    .s9-row-border { border-bottom: 2px solid var(--primary) !important; }
+
+    .ws-grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 30px);
+      gap: 2px;
+      width: fit-content;
+      margin: 0.8rem 0;
+      user-select: none;
+    }
+
+    .ws-cell {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .ws-cell.selected { background: #fde68a; border-color: #d97706; }
+    .ws-cell.found { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .word-bank { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+    .word-tag { padding: 0.25rem 0.65rem; border-radius: 6px; background: #eef2f6; font-size: 0.8rem; font-weight: 600; }
+    .word-tag.done { text-decoration: line-through; background: var(--accent-soft); color: var(--accent); }
+
+    .wordle-board { display: grid; gap: 6px; width: fit-content; margin: 0.8rem 0; }
+    .wordle-row { display: grid; grid-template-columns: repeat(5, 42px); gap: 6px; }
+    .w-tile {
+      width: 42px; height: 42px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.05rem; text-transform: uppercase;
+    }
+    .w-correct { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .w-present { background: var(--warm); color: #fff; border-color: var(--warm); }
+    .w-absent { background: #94a3b8; color: #fff; border-color: #94a3b8; }
+
+    @media (max-width: 480px) {
+      .s9-cell { width: 31px; height: 31px; font-size: 0.85rem; }
+      .sudoku-9x9 { grid-template-columns: repeat(9, 31px); }
+      .ws-cell { width: 25px; height: 25px; font-size: 0.74rem; }
+      .ws-grid-12 { grid-template-columns: repeat(12, 25px); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Espacio Docente | Planificación y Saber</h1>
+      <p>Plataforma interna de planificación curricular, coordinación institucional y retos intelectuales</p>
+    </div>
+    <div class="score-badge">Puntaje Global: <span id="globalScore">0</span> pts (+1 pt por reto)</div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="openTab('cronograma', this)">1. Planificador y Cronograma Académico</button>
+    <button class="tab-btn" onclick="openTab('acuerdos', this)">2. Acuerdos de Coordinación</button>
+    <button class="tab-btn" onclick="openTab('cultura', this)">3. Cultura General y Retos Mentales</button>
+  </div>
+</nav>
+
+<main>
+  <section id="cronograma" class="section active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Matriz de Organización y Cronograma Integrado (Plantilla Editable)</h2>
+          <p class="card-sub">Estructura propuesta para que Dirección y Coordinación centralicen entregas, reuniones y actividades del periodo, evitando cruces de fechas.</p>
+        </div>
+        <button class="btn btn-outline" onclick="clearExamples()">Limpiar ejemplos ilustrativos</button>
+      </div>
+
+      <div id="loadAlert" class="alert-box alert-ok">
+        <span id="loadText">Distribución equilibrada: ninguna semana supera el límite sugerido de 2 entregas de prioridad alta.</span>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>Actividad o Entrega</label>
+          <input type="text" id="actName" placeholder="Ej. Registro de notas bimestrales" />
+        </div>
+        <div>
+          <label>Área / Responsable</label>
+          <input type="text" id="actArea" placeholder="Ej. Coordinación Académica" />
+        </div>
+        <div>
+          <label>Categoría</label>
+          <select id="actType">
+            <option value="Académica">Académica</option>
+            <option value="Administrativa">Administrativa</option>
+            <option value="Reunión / Comisión">Reunión / Comisión</option>
+          </select>
+        </div>
+        <div>
+          <label>Semana Programada</label>
+          <select id="actWeek">
+            <option value="Semana 1">Semana 1</option>
+            <option value="Semana 2">Semana 2</option>
+            <option value="Semana 3">Semana 3</option>
+            <option value="Semana 4">Semana 4</option>
+          </select>
+        </div>
+        <div>
+          <label>Prioridad</label>
+          <select id="actPrio">
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Rutinaria">Rutinaria</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%;" onclick="addActivity()">+ Agregar al Plan</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Actividad / Entrega</th>
+              <th>Área</th>
+              <th>Categoría</th>
+              <th>Semana</th>
+              <th>Prioridad</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="acuerdos" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Pautas de Comunicación y Coordinación Interna</h2>
+          <p class="card-sub">Lineamientos operativos propuestos para ordenar los flujos de información entre áreas y optimizar los tiempos de jornada.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-box">
+          <h4>Canales Oficiales</h4>
+          <ul>
+            <li><strong>Correo institucional / Portal:</strong> Único medio formal para memorandos, formatos y requerimientos con plazo.</li>
+            <li><strong>Mensajería instantánea:</strong> Reservada exclusivamente para avisos operativos breves del día escolar.</li>
+            <li><strong>Tablero único:</strong> Toda fecha de entrega se publica primero en el cronograma integrado.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Franjas Horarias y Respuesta</h4>
+          <ul>
+            <li><strong>Horario de envío:</strong> Comunicaciones administrativas dentro de la jornada laboral institucional.</li>
+            <li><strong>Plazo de respuesta:</strong> Mínimo 24 a 48 horas hábiles para requerimientos ordinarios.</li>
+            <li><strong>Cierre de jornada:</strong> Sin solicitudes ni mensajes operativos fuera de horario escolar o fines de semana.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Criterios de Priorización</h4>
+          <ul>
+            <li><strong>Urgente (mismo día):</strong> Solo incidencias de seguridad, asistencia o contingencias de aula.</li>
+            <li><strong>Programable (semanal):</strong> Informes, actas y planificaciones incluidas en calendario.</li>
+            <li><strong>Informativo:</strong> Circulares generales consolidadas en un único boletín semanal.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:0.6rem;">Lista de Verificación de Implementación Institucional</h3>
+      <label class="check-item"><input type="checkbox" checked /> Socializar el cronograma único antes del inicio de cada mes o bimestre.</label>
+      <label class="check-item"><input type="checkbox" checked /> Consolidar avisos administrativos en un comunicado semanal único.</label>
+      <label class="check-item"><input type="checkbox" /> Evitar el envío de requerimientos fuera del horario de jornada docente.</label>
+      <label class="check-item"><input type="checkbox" /> Revisar que no se dupliquen formatos entre coordinación y tutoría.</label>
+    </div>
+  </section>
+
+  <section id="cultura" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Cultura General, Educación y Retos Mentales</h2>
+          <p class="card-sub">Dificultad equilibrada (ni muy fácil ni rebuscada). Cada acierto o reto completado suma <strong>+1 punto</strong> y no se repiten en la sesión.</p>
+        </div>
+      </div>
+
+      <div class="game-tabs">
+        <button class="game-pill active" onclick="openGame('trivia', this)">Trivia de Cultura y Educación</button>
+        <button class="game-pill" onclick="openGame('sudoku', this)">Sudoku 9x9 Dinámico</button>
+        <button class="game-pill" onclick="openGame('sopa', this)">Sopa de Letras 12x12</button>
+        <button class="game-pill" onclick="openGame('palabra', this)">Palabra Secreta</button>
+      </div>
+
+      <div id="game-trivia" class="game-panel active">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <strong id="triviaProgress" style="color:var(--primary);">Pregunta 1</strong>
+          <span class="pill p-baja" id="triviaRemaining">Sin repetir</span>
+        </div>
+        <p id="triviaQuestion" style="font-size:1.02rem; font-weight:600; margin-bottom:0.85rem;"></p>
+        <div id="triviaOptions"></div>
+        <p id="triviaFeedback" style="font-size:0.88rem; color:var(--muted); margin-top:0.5rem;"></p>
+        <button class="btn btn-primary" id="nextTriviaBtn" style="margin-top:0.8rem; display:none;" onclick="nextTrivia()">Siguiente pregunta</button>
+      </div>
+
+      <div id="game-sudoku" class="game-panel">
+        <p style="font-size:0.88rem; color:var(--muted);">Completa el tablero <strong>9x9</strong> con los números del 1 al 9 sin repetir en filas, columnas ni bloques 3x3. Resolverlo da <strong>+1 punto</strong>.</p>
+        <div id="sudokuBoard" class="sudoku-9x9"></div>
+        <div style="display:flex; gap:0.6rem; margin-top:0.7rem; flex-wrap:wrap;">
+          <button class="btn btn-accent" onclick="checkSudoku()">Verificar tablero (+1 pt)</button>
+          <button class="btn btn-outline" onclick="generateNewSudoku()">Nuevo tablero distinto</button>
+        </div>
+        <p id="sudokuMsg" style="font-size:0.88rem; font-weight:600; margin-top:0.6rem;"></p>
+      </div>
+
+      <div id="game-sopa" class="game-panel">
+        <p style="font-size:0.88rem; color:var(--muted);">Encuentra las <strong>6 palabras</strong> ocultas en la cuadrícula 12x12. Completarla suma <strong>+1 punto</strong>.</p>
+        <div id="wsGrid" class="ws-grid-12"></div>
+        <div class="word-bank" id="wordBank"></div>
+        <div style="margin-top:0.75rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="clearWsSelection()">Limpiar selección</button>
+          <button class="btn btn-outline" onclick="initWordSearch()">Nueva sopa distinta</button>
+        </div>
+        <p id="wsMsg" style="font-size:0.88rem; font-weight:600; margin-top:0.6rem;"></p>
+      </div>
+
+      <div id="game-palabra" class="game-panel">
+        <p style="font-size:0.88rem; color:var(--muted);">Adivina la palabra de <strong>5 letras</strong> en 6 intentos (<strong>+1 punto</strong> por palabra resuelta, sin repetir).</p>
+        <p id="wordleHint" style="font-size:0.84rem; color:var(--primary); font-weight:600; margin-top:0.3rem;"></p>
+        <div id="wordleBoard" class="wordle-board"></div>
+        <div style="display:flex; gap:0.5rem; max-width:330px; margin-top:0.6rem;">
+          <input type="text" id="wordleInput" maxlength="5" placeholder="5 letras" style="text-transform:uppercase;" />
+          <button class="btn btn-primary" onclick="submitWordle()">Probar</button>
+          <button class="btn btn-outline" onclick="nextWordle()">Siguiente</button>
+        </div>
+        <p id="wordleMsg" style="font-size:0.88rem; font-weight:600; margin-top:0.6rem;"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  let totalPoints = 0;
+  function addPoint() {
+    totalPoints += 1;
+    document.getElementById('globalScore').textContent = totalPoints;
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function openGame(id, btn) {
+    document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.game-pill').forEach(b => b.classList.remove('active'));
+    document.getElementById('game-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  let activities = [
+    { name: "Entrega de planificación de unidad", area: "Coordinación Académica", type: "Académica", week: "Semana 1", prio: "Alta", example: true },
+    { name: "Reunión colegiada por nivel", area: "Dirección / Niveles", type: "Reunión / Comisión", week: "Semana 2", prio: "Media", example: true },
+    { name: "Consolidado de asistencia mensual", area: "Secretaría Académica", type: "Administrativa", week: "Semana 4", prio: "Rutinaria", example: true }
+  ];
+
+  function renderSchedule() {
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = '';
+    const highPerWeek = {};
+    activities.forEach((item, idx) => {
+      if (item.prio === 'Alta') highPerWeek[item.week] = (highPerWeek[item.week] || 0) + 1;
+      const pillClass = item.prio === 'Alta' ? 'p-alta' : (item.prio === 'Media' ? 'p-media' : 'p-baja');
+      const exTag = item.example ? '<span class="tag-ejemplo">Ejemplo ilustrativo</span>' : '';
+      tbody.innerHTML += `
+        <tr>
+          <td><strong>${item.name}</strong>${exTag}</td>
+          <td>${item.area}</td>
+          <td>${item.type}</td>
+          <td>${item.week}</td>
+          <td><span class="pill ${pillClass}">${item.prio}</span></td>
+          <td><button class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="removeActivity(${idx})">Quitar</button></td>
+        </tr>`;
+    });
+    const overloaded = Object.keys(highPerWeek).filter(w => highPerWeek[w] > 2);
+    const alertBox = document.getElementById('loadAlert');
+    const alertText = document.getElementById('loadText');
+    if (overloaded.length > 0) {
+      alertBox.className = 'alert-box alert-warn';
+      alertText.textContent = `Aviso de planificación: ${overloaded.join(', ')} concentra más de 2 entregas de prioridad Alta. Se sugiere redistribuir fechas.`;
+    } else {
+      alertBox.className = 'alert-box alert-ok';
+      alertText.textContent = 'Distribución equilibrada: ninguna semana supera el límite sugerido de 2 entregas de prioridad alta.';
+    }
+  }
+
+  function addActivity() {
+    const name = document.getElementById('actName').value.trim();
+    const area = document.getElementById('actArea').value.trim() || 'Coordinación';
+    const type = document.getElementById('actType').value;
+    const week = document.getElementById('actWeek').value;
+    const prio = document.getElementById('actPrio').value;
+    if (!name) return;
+    activities.push({ name, area, type, week, prio, example: false });
+    document.getElementById('actName').value = '';
+    renderSchedule();
+  }
+
+  function removeActivity(idx) { activities.splice(idx, 1); renderSchedule(); }
+  function clearExamples() { activities = activities.filter(a => !a.example); renderSchedule(); }
+  renderSchedule();
+
+  const triviaBank = [
+    { q: "¿Cuál es la diferencia central entre la asimilación y la acomodación en la teoría de Jean Piaget?", opts: ["Asimilar integra lo nuevo a esquemas previos; acomodar ajusta el esquema", "Asimilar cambia el esquema; acomodar ignora el dato nuevo", "Ambas significan repetir un ejercicio hasta memorizarlo", "Asimilar ocurre solo en adultos y acomodar en niños"], ans: 0, exp: "En Piaget, asimilar incorpora información a estructuras existentes y acomodar modifica el esquema ante lo nuevo." },
+    { q: "¿En qué continente se encuentra el lago Baikal, el lago de agua dulce más profundo del mundo?", opts: ["Asia", "África", "América del Sur", "Europa"], ans: 0, exp: "El lago Baikal está ubicado en Siberia, al sur de Rusia, en Asia." },
+    { q: "¿Qué escritor peruano ganó el Premio Nobel de Literatura en 2010?", opts: ["Mario Vargas Llosa", "César Vallejo", "Julio Ramón Ribeyro", "José María Arguedas"], ans: 0, exp: "Mario Vargas Llosa recibió el Premio Nobel de Literatura en 2010." },
+    { q: "¿Qué proceso biológico permite a las plantas transformar la luz solar, el agua y el dióxido de carbono en glucosa y oxígeno?", opts: ["Fotosíntesis", "Respiración celular", "Transpiración", "Fermentación"], ans: 0, exp: "Mediante la fotosíntesis, las plantas sintetizan materia orgánica y liberan oxígeno." },
+    { q: "¿Qué acontecimiento histórico suele marcar el inicio de la Edad Moderna en Europa a finales del siglo XV?", opts: ["La llegada de Colón a América (1492)", "La Revolución Francesa (1789)", "La caída del Imperio Romano de Occidente (476)", "La Primera Guerra Mundial (1914)"], ans: 0, exp: "El año 1492 se usa comúnmente como referencia tradicional para el inicio de la Edad Moderna." },
+    { q: "¿Qué tipo de evaluación busca retroalimentar el aprendizaje mientras el proceso aún está en marcha?", opts: ["Evaluación formativa", "Evaluación diagnóstica final", "Evaluación estandarizada externa", "Evaluación punitiva"], ans: 0, exp: "La evaluación formativa orienta y ajusta la enseñanza y el aprendizaje durante el proceso." },
+    { q: "¿Qué planeta de nuestro sistema solar es conocido por tener un sistema de anillos grandes y visibles desde la Tierra con telescopio?", opts: ["Saturno", "Marte", "Mercurio", "Venus"], ans: 0, exp: "Saturno destaca por su extenso y brillante sistema de anillos." },
+    { q: "¿Quién pintó el mural 'Guernica' en 1937 como denuncia de los horrores de la guerra?", opts: ["Pablo Picasso", "Salvador Dalí", "Joan Miró", "Diego Rivera"], ans: 0, exp: "Pablo Picasso pintó el 'Guernica' en 1937 inspirándose en el bombardeo de esa ciudad." },
+    { q: "¿En qué consiste el aprendizaje cooperativo dentro del aula?", opts: ["Estudiantes trabajan en grupos pequeños con metas compartidas y apoyo mutuo", "Cada alumno compite en secreto contra todos los demás", "El docente dicta toda la clase sin interacción entre pares", "Solo estudian quienes obtienen las notas más altas"], ans: 0, exp: "El aprendizaje cooperativo promueve la interdependencia positiva y la responsabilidad compartida." },
+    { q: "¿Qué océano separa América de Europa y África?", opts: ["Océano Atlántico", "Océano Índico", "Océano Pacífico", "Océano Ártico"], ans: 0, exp: "El océano Atlántico se extiende entre América al oeste y Europa y África al este." },
+    { q: "¿Qué invento de Johannes Gutenberg hacia mediados del siglo XV transformó la difusión del conocimiento en Europa?", opts: ["La imprenta de tipos móviles", "El telégrafo eléctrico", "La máquina de vapor", "El microscopio óptico"], ans: 0, exp: "La imprenta de tipos móviles abarató y aceleró la circulación de libros." },
+    { q: "¿Qué órgano humano produce la insulina que regula los niveles de glucosa en la sangre?", opts: ["El páncreas", "El hígado", "El estómago", "El bazo"], ans: 0, exp: "Las células beta del páncreas producen y segregan insulina." },
+    { q: "¿Qué autor escribió 'Don Quijote de la Mancha'?", opts: ["Miguel de Cervantes", "Federico García Lorca", "Lope de Vega", "Benito Pérez Galdós"], ans: 0, exp: "Miguel de Cervantes publicó la primera parte de 'Don Quijote' en 1605." },
+    { q: "¿Cuál es la capital de Canadá?", opts: ["Ottawa", "Toronto", "Vancouver", "Montreal"], ans: 0, exp: "Aunque Toronto y Montreal son más grandes, la capital de Canadá es Ottawa." },
+    { q: "¿Qué significa 'metacognición' en términos sencillos para el estudio y el aula?", opts: ["Reflexionar sobre cómo uno aprende y qué estrategias le funcionan mejor", "Memorizar fechas sin entender su contexto", "Copiar apuntes de otro compañero", "Estudiar solo la noche anterior al examen"], ans: 0, exp: "La metacognición implica ser consciente y regular los propios procesos de aprendizaje." },
+    { q: "¿Qué gas compone aproximadamente el 78% de la atmósfera terrestre?", opts: ["Nitrógeno", "Oxígeno", "Dióxido de carbono", "Argón"], ans: 0, exp: "El nitrógeno representa cerca del 78% del aire que respiramos, seguido del oxígeno (~21%)." }
+  ];
+
+  let triviaQueue = shuffleArray(triviaBank);
+  let triviaNumber = 0;
+  let tAnswered = false;
+
+  function loadTrivia() {
+    if (triviaQueue.length === 0) {
+      triviaQueue = shuffleArray(triviaBank);
+      triviaNumber = 0;
+    }
+    tAnswered = false;
+    triviaNumber++;
+    const item = triviaQueue.pop();
+    const indexedOpts = shuffleArray(item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans })));
+
+    document.getElementById('triviaProgress').textContent = `Pregunta #${triviaNumber} (Nivel Intermedio)`;
+    document.getElementById('triviaRemaining').textContent = `Restantes sin repetir: ${triviaQueue.length}`;
+    document.getElementById('triviaQuestion').textContent = item.q;
+    document.getElementById('triviaFeedback').textContent = '';
+    document.getElementById('nextTriviaBtn').style.display = 'none';
+
+    const box = document.getElementById('triviaOptions');
+    box.innerHTML = '';
+    indexedOpts.forEach((optObj) => {
+      const btn = document.createElement('button');
+      btn.className = 'trivia-opt';
+      btn.textContent = optObj.text;
+      btn.onclick = () => {
+        if (tAnswered) return;
+        tAnswered = true;
+        const allBtns = document.querySelectorAll('.trivia-opt');
+        if (optObj.isCorrect) {
+          btn.classList.add('correct');
+          addPoint();
+          document.getElementById('triviaFeedback').textContent = `¡Muy bien (+1 pt)! ${item.exp}`;
+        } else {
+          btn.classList.add('wrong');
+          allBtns.forEach((b, i) => { if (indexedOpts[i].isCorrect) b.classList.add('correct'); });
+          document.getElementById('triviaFeedback').textContent = `No era esa. ${item.exp}`;
+        }
+        document.getElementById('nextTriviaBtn').style.display = 'inline-block';
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function nextTrivia() { loadTrivia(); }
+  loadTrivia();
+
+  const baseSudoku = [
+    [5,3,4,6,7,8,9,1,2],
+    [6,7,2,1,9,5,3,4,8],
+    [1,9,8,3,4,2,5,6,7],
+    [8,5,9,7,6,1,4,2,3],
+    [4,2,6,8,5,3,7,9,1],
+    [7,1,3,9,2,4,8,5,6],
+    [9,6,1,5,3,7,2,8,4],
+    [2,8,7,4,1,9,6,3,5],
+    [3,4,5,2,8,6,1,7,9]
+  ];
+
+  let currentSudokuSol = [];
+  let sudokuSolvedAwarded = false;
+
+  function generateNewSudoku() {
+    sudokuSolvedAwarded = false;
+    document.getElementById('sudokuMsg').textContent = '';
+
+    const digits = shuffleArray([1,2,3,4,5,6,7,8,9]);
+    let grid = baseSudoku.map(row => row.map(val => digits[val - 1]));
+
+    for (let band = 0; band < 3; band++) {
+      const order = shuffleArray([0, 1, 2]);
+      const slice = [grid[band*3], grid[band*3+1], grid[band*3+2]];
+      for (let i = 0; i < 3; i++) grid[band*3 + i] = slice[order[i]];
+    }
+
+    for (let stack = 0; stack < 3; stack++) {
+      const order = shuffleArray([0, 1, 2]);
+      grid = grid.map(row => {
+        const newRow = [...row];
+        for (let i = 0; i < 3; i++) newRow[stack*3 + i] = row[stack*3 + order[i]];
+        return newRow;
+      });
+    }
+
+    if (Math.random() > 0.5) {
+      grid = grid[0].map((_, c) => grid.map(r => r[c]));
+    }
+
+    currentSudokuSol = grid;
+    const coords = shuffleArray(Array.from({ length: 81 }, (_, i) => i));
+    const hiddenSet = new Set(coords.slice(0, 40));
+
+    const board = document.getElementById('sudokuBoard');
+    board.innerHTML = '';
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const idx = r * 9 + c;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.maxLength = 1;
+        inp.className = 's9-cell' + ((r === 2 || r === 5) ? ' s9-row-border' : '');
+        inp.dataset.r = r;
+        inp.dataset.c = c;
+        if (!hiddenSet.has(idx)) {
+          inp.value = currentSudokuSol[r][c];
+          inp.disabled = true;
+          inp.classList.add('fixed');
+        }
+        board.appendChild(inp);
+      }
+    }
+  }
+
+  function checkSudoku() {
+    const cells = document.querySelectorAll('.s9-cell');
+    let ok = true, complete = true;
+    cells.forEach(cell => {
+      const r = cell.dataset.r, c = cell.dataset.c;
+      const val = parseInt(cell.value, 10);
+      if (!val) { complete = false; return; }
+      if (val !== currentSudokuSol[r][c]) {
+        ok = false;
+        cell.style.background = '#fdeaea';
+      } else if (!cell.disabled) {
+        cell.style.background = '#e6f2ee';
+      }
+    });
+    const msg = document.getElementById('sudokuMsg');
+    if (!complete) {
+      msg.textContent = 'Aún faltan casillas por completar.';
+      msg.style.color = '#c97a3b';
+    } else if (ok) {
+      if (!sudokuSolvedAwarded) {
+        sudokuSolvedAwarded = true;
+        addPoint();
+      }
+      msg.textContent = '¡Tablero resuelto! (+1 punto sumado)';
+      msg.style.color = '#225444';
+    } else {
+      msg.textContent = 'Hay números repetidos o incorrectos en rojo.';
+      msg.style.color = '#b83b3b';
+    }
+  }
+  generateNewSudoku();
+
+  const wsVocabulary = [
+    'ANDAMIAJE', 'RUBRICA', 'SINTESIS', 'CIUDADANIA', 'ARGUMENTO',
+    'MEMORIA', 'HISTORIA', 'GEOGRAFIA', 'LITERATURA', 'BIOLOGIA',
+    'PROYECTO', 'DIALOGO', 'CRITERIO', 'SABIDURIA', 'LECTURA', 'COMPRENSION'
+  ];
+  let wsMatrix12 = [];
+  let wsCurrentWords = [];
+  let wsFound = [];
+  let wsSelected = [];
+  let wsAwarded = false;
+
+  function initWordSearch() {
+    wsFound = [];
+    wsSelected = [];
+    wsAwarded = false;
+    document.getElementById('wsMsg').textContent = '';
+    const size = 12;
+    wsMatrix12 = Array.from({ length: size }, () => Array(size).fill(''));
+    wsCurrentWords = shuffleArray(wsVocabulary).slice(0, 6);
+
+    const dirs = [[0,1], [1,0], [1,1]];
+    wsCurrentWords.forEach(word => {
+      let placed = false;
+      for (let attempt = 0; attempt < 150 && !placed; attempt++) {
+        const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+        const r0 = Math.floor(Math.random() * size);
+        const c0 = Math.floor(Math.random() * size);
+        const rEnd = r0 + dr * (word.length - 1);
+        const cEnd = c0 + dc * (word.length - 1);
+        if (rEnd >= size || cEnd >= size) continue;
+
+        let canPlace = true;
+        for (let i = 0; i < word.length; i++) {
+          const ch = wsMatrix12[r0 + dr * i][c0 + dc * i];
+          if (ch !== '' && ch !== word[i]) { canPlace = false; break; }
+        }
+        if (canPlace) {
+          for (let i = 0; i < word.length; i++) {
+            wsMatrix12[r0 + dr * i][c0 + dc * i] = word[i];
+          }
+          placed = true;
+        }
+      }
+    });
+
+    const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (wsMatrix12[r][c] === '') {
+          wsMatrix12[r][c] = letters[Math.floor(Math.random() * letters.length)];
+        }
+      }
+    }
+
+    const grid = document.getElementById('wsGrid');
+    grid.innerHTML = '';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const div = document.createElement('div');
+        div.className = 'ws-cell';
+        div.textContent = wsMatrix12[r][c];
+        div.onclick = () => toggleWsCell(div, r, c);
+        grid.appendChild(div);
+      }
+    }
+    renderWsBank();
+  }
+
+  function renderWsBank() {
+    document.getElementById('wordBank').innerHTML = wsCurrentWords.map(w =>
+      `<span class="word-tag ${wsFound.includes(w) ? 'done' : ''}">${w}</span>`
+    ).join('');
+  }
+
+  function toggleWsCell(el, r, c) {
+    if (el.classList.contains('found')) return;
+    el.classList.toggle('selected');
+    const key = `${r}-${c}`;
+    if (wsSelected.includes(key)) {
+      wsSelected = wsSelected.filter(k => k !== key);
+    } else {
+      wsSelected.push(key);
+    }
+    const built = wsSelected.map(k => {
+      const [rr, cc] = k.split('-').map(Number);
+      return wsMatrix12[rr][cc];
+    }).join('');
+    const reversed = built.split('').reverse().join('');
+
+    const matched = wsCurrentWords.find(w => (w === built || w === reversed) && !wsFound.includes(w));
+    if (matched) {
+      wsFound.push(matched);
+      document.querySelectorAll('.ws-cell.selected').forEach(cell => {
+        cell.classList.remove('selected');
+        cell.classList.add('found');
+      });
+      wsSelected = [];
+      renderWsBank();
+      if (wsFound.length === wsCurrentWords.length && !wsAwarded) {
+        wsAwarded = true;
+        addPoint();
+        const msg = document.getElementById('wsMsg');
+        msg.textContent = '¡Sopa completada! (+1 punto sumado)';
+        msg.style.color = '#225444';
+      }
+    }
+  }
+
+  function clearWsSelection() {
+    wsSelected = [];
+    document.querySelectorAll('.ws-cell.selected').forEach(c => c.classList.remove('selected'));
+  }
+  initWordSearch();
+
+  const wordPool5 = [
+    { word: 'AUTOR', hint: 'Pista: Quien crea una obra literaria, artística o científica.' },
+    { word: 'CLIMA', hint: 'Pista: Patrón atmosférico habitual de una región a largo plazo.' },
+    { word: 'DELTA', hint: 'Pista: Desembocadura fluvial en forma de triángulo con varios brazos.' },
+    { word: 'ETICA', hint: 'Pista: Rama de la filosofía que reflexiona sobre lo correcto y el deber.' },
+    { word: 'GLOBO', hint: 'Pista: Representación esférica de la Tierra.' },
+    { word: 'HABLA', hint: 'Pista: Uso individual y concreto que hace cada persona de su lengua.' },
+    { word: 'MAPAS', hint: 'Pista: Representaciones gráficas de un territorio o espacio.' },
+    { word: 'NORMA', hint: 'Pista: Regla o criterio establecido para orientar una conducta o proceso.' },
+    { word: 'OBRAS', hint: 'Pista: Creaciones artísticas, literarias o construcciones realizadas.' },
+    { word: 'PAUTA', hint: 'Pista: Guía o criterio orientador para realizar una tarea.' },
+    { word: 'SABER', hint: 'Pista: Conjunto de conocimientos adquiridos por estudio o experiencia.' },
+    { word: 'TEMAS', hint: 'Pista: Asuntos centrales tratados en una clase, texto o debate.' }
+  ];
+
+  let wordQueue = shuffleArray(wordPool5);
+  let currentWordObj = null;
+  let wAttempts = [];
+  let wRoundDone = false;
+
+  function nextWordle() {
+    if (wordQueue.length === 0) wordQueue = shuffleArray(wordPool5);
+    currentWordObj = wordQueue.pop();
+    wAttempts = [];
+    wRoundDone = false;
+    document.getElementById('wordleHint').textContent = `${currentWordObj.hint} (${wordQueue.length} palabras restantes sin repetir)`;
+    document.getElementById('wordleMsg').textContent = '';
+    document.getElementById('wordleInput').value = '';
+    renderWordle();
+  }
+
+  function renderWordle() {
+    const board = document.getElementById('wordleBoard');
+    board.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const row = document.createElement('div');
+      row.className = 'wordle-row';
+      const guess = wAttempts[i] || '';
+      for (let j = 0; j < 5; j++) {
+        const tile = document.createElement('div');
+        tile.className = 'w-tile';
+        const ch = guess[j] || '';
+        tile.textContent = ch;
+        if (ch) {
+          if (currentWordObj.word[j] === ch) tile.classList.add('w-correct');
+          else if (currentWordObj.word.includes(ch)) tile.classList.add('w-present');
+          else tile.classList.add('w-absent');
+        }
+        row.appendChild(tile);
+      }
+      board.appendChild(row);
+    }
+  }
+
+  function submitWordle() {
+    if (wRoundDone) return;
+    const inp = document.getElementById('wordleInput');
+    const val = inp.value.trim().toUpperCase();
+    if (val.length !== 5 || wAttempts.length >= 6) return;
+    wAttempts.push(val);
+    inp.value = '';
+    renderWordle();
+    const msg = document.getElementById('wordleMsg');
+    if (val === currentWordObj.word) {
+      wRoundDone = true;
+      addPoint();
+      msg.textContent = `¡Correcto! La palabra era "${currentWordObj.word}". (+1 punto sumado)`;
+      msg.style.color = '#225444';
+    } else if (wAttempts.length === 6) {
+      wRoundDone = true;
+      msg.textContent = `Se acabaron los 6 intentos. La palabra era "${currentWordObj.word}".`;
+      msg.style.color = '#b83b3b';
+    }
+  }
+  nextWordle();
+</script>
+</body>
+</html>
